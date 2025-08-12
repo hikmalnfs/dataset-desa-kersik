@@ -34,6 +34,7 @@ class BarangController extends AppBaseController
     public function index(Request $request)
     {
         $barangs = $this->barangRepository->all();
+        // dd($barangs[0]);
         
         return view('barangs.index')
             ->with('barangs', $barangs);
@@ -59,6 +60,7 @@ class BarangController extends AppBaseController
     public function store(Request $request)
     {
         $barangs = new Barang();
+        // dd($request);
 
         $file = $request->file('file');
                 $extension = $file->getClientOriginalExtension();
@@ -132,6 +134,7 @@ class BarangController extends AppBaseController
     public function update($id, UpdateBarangRequest $request)
     {
         $barang = $this->barangRepository->find($id);
+        // dd($request);
 
         if (empty($barang)) {
             Flash::error('Barang not found');
@@ -139,7 +142,20 @@ class BarangController extends AppBaseController
             return redirect(route('barangs.index'));
         }
 
-        $barang = $this->barangRepository->update($request->all(), $id);
+        // dd($request);
+        // $barang = $this->barangRepository->update($request->all(), $id);
+        $file = $request->file('file');
+        $extension = $file->getClientOriginalExtension();
+
+        $nmfile = Str::uuid().".".$extension;
+        $path = $request->file('file')->storeAs(
+            'barang',$nmfile, 'data'
+        );
+        $barang = Barang::find($id);
+        $barang->nama = $request->nama;
+        $barang->umur_penyusutan = $request->umur_penyusutan;
+        $barang->gambar = $nmfile;
+        $barang->save();
 
         Flash::success('Barang updated successfully.');
 

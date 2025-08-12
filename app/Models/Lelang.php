@@ -18,12 +18,13 @@ class Lelang extends Model
     // use SoftDeletes;
 
     public $table = 'lelang';
-    
+
 
     public $fillable = [
         'no_paket',
         'tgl_deadline',
-        'users_id'
+        'users_id',
+        'is_done',
     ];
 
     /**
@@ -33,7 +34,8 @@ class Lelang extends Model
      */
     protected $casts = [
         'id' => 'integer',
-        'no_paket' => 'string'
+        'no_paket' => 'string',
+        'is_done' => 'boolean'
     ];
 
     /**
@@ -46,5 +48,5 @@ class Lelang extends Model
         'tgl_deadline' => 'required'
     ];
 
-    
+
 }

@@ -18,10 +18,22 @@ class BarangLelang extends Model
     public $table = 'barang_lelang';
 
     public $fillable = [
-        'nama_barang',
         'jumlah',
-        'lelang_id'
+        'lelang_id',
+        'barangs_id'
+        // Hapus 'nama_barang' karena redundan dengan relasi
     ];
+
+    // Tambahkan relasi
+    public function lelang()
+    {
+        return $this->belongsTo(Lelang::class, 'lelang_id');
+    }
+
+    public function barang()
+    {
+        return $this->belongsTo(Barang::class, 'barangs_id');
+    }
 
     /**
      * The attributes that should be casted to native types.
@@ -30,7 +42,6 @@ class BarangLelang extends Model
      */
     protected $casts = [
         'id' => 'integer',
-        'nama_barang' => 'string',
         'jumlah' => 'integer'
     ];
 
@@ -40,9 +51,8 @@ class BarangLelang extends Model
      * @var array
      */
     public static $rules = [
-        'nama_barang' => 'required',
         'jumlah' => 'required'
     ];
 
-    
+
 }

@@ -11,7 +11,7 @@
        <div class="card">
            <div class="card-body">
                <div class="row">
-                   {!! Form::model($barang, ['route' => ['barangs.update', $barang->id], 'method' => 'patch']) !!}
+                   {!! Form::model($barang, ['route' => ['barangs.update', $barang->id], 'method' => 'patch', 'enctype' => 'multipart/form-data'])  !!}
 
                         @include('barangs.fields')
 

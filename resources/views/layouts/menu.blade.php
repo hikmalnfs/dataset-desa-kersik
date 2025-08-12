@@ -56,10 +56,14 @@
 
      </ul>
 <li class="{{ Request::is('lelangs*') ? 'active' : '' }}">
-    <a href="{{ route('lelangs.index') }}"><i class="fa fa-edit"></i><span>Lelangs</span></a>
+    <a href="{{ route('lelangs.index') }}"><i class="fa fa-edit"></i><span>Lelang</span></a>
 </li>
 
 <li class="{{ Request::is('barangLelangs*') ? 'active' : '' }}">
-    <a href="{{ route('barangLelangs.index') }}"><i class="fa fa-edit"></i><span>Barang Lelangs</span></a>
+    <a href="{{ route('barangLelangs.index') }}"><i class="fa fa-edit"></i><span>Barang Lelang</span></a>
+</li>
+
+<li class="{{ Request::is('penawarans*') ? 'active' : '' }}">
+    <a href="{{ route('penawarans.index') }}"><i class="fa fa-edit"></i><span>Penawaran</span></a>
 </li>
 

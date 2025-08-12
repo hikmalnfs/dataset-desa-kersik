@@ -9,6 +9,8 @@ use App\Http\Controllers\AppBaseController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\BarangLelang;
+use App\Models\Penawaran;
+use App\Models\Barang;
 use Flash;
 use Response;
 
@@ -37,20 +39,29 @@ class LelangController extends AppBaseController
 
         $i = 0;
         foreach ($lelangs as $lelang) {
-            
+
             $barangLelang = BarangLelang::where('lelang_id',$lelang['id'])->get();
             $kata = '';
             foreach ($barangLelang as $barang) {
-                $kata .= "<p> " . 'Nama Barang: ' . $barang['nama_barang'] . "</p><p> Jumlah: " . $barang['jumlah'] . " </p>";
+                $namaBarang = Barang::find($barang->barangs_id);
+                $kata .= "<p> " . 'Nama Barang: ' . $namaBarang->nama . "</p><p> Jumlah: " . $barang['jumlah'] . " </p>";
                 $kata .= "<p> ------------------------------------------  </p>";
             }
             $lelang['barangLelangs'] = $kata;
+
+            $penawarans = Penawaran::where('lelang_id',$lelang->id)->get();
+
+            foreach ($penawarans as $value) {
+                if ($value->is_selected == true) {
+                    $lelang['is_selected'] = true;
+                }
+            }
         }
 
         // return $lelangs;
+        // return $lelangs;
 
-        return view('lelangs.index')
-            ->with('lelangs', $lelangs);
+        return view('lelangs.index')->with('lelangs', $lelangs);
     }
 
     /**
@@ -122,6 +133,18 @@ class LelangController extends AppBaseController
             return redirect(route('lelangs.index'));
         }
 
+        //pemenang lelang sudah terpilih
+        $penawarans = Penawaran::where('lelang_id',$lelang->id)->get();
+
+        foreach ($penawarans as $penawaran) {
+            if ($penawaran->is_selected == true) {
+                $lelang['is_selected'] = true;
+            }
+
+            // return
+        }
+        // return $lelang;
+
         return view('lelangs.edit')->with('lelang', $lelang);
     }
 
@@ -135,18 +158,36 @@ class LelangController extends AppBaseController
      */
     public function update($id, UpdateLelangRequest $request)
     {
+        $input = $request->all();
         $lelang = $this->lelangRepository->find($id);
 
         if (empty($lelang)) {
             Flash::error('Lelang not found');
-
             return redirect(route('lelangs.index'));
         }
 
-        $lelang = $this->lelangRepository->update($request->all(), $id);
+        $barangLelangs = BarangLelang::where('lelang_id',$id)->get();
+
+        // Perbaikan: Kurangi stok saat lelang selesai (bukan tambah)
+        if (!$lelang->is_done && $request->is_done == true) {
+            foreach ($barangLelangs as $barangLelang) {
+                $barangAset = Barang::where('id',$barangLelang->barangs_id)->first();
+
+                // Pastikan stok mencukupi
+                if ($barangAset->stok >= $barangLelang->jumlah) {
+                    $barangAset->stok = $barangAset->stok - $barangLelang->jumlah; // KURANGI stok
+                    $barangAset->save();
+                } else {
+                    Flash::error('Stok barang ' . $barangAset->nama . ' tidak mencukupi untuk lelang');
+                    return redirect(route('lelangs.index'));
+                }
+            }
+        }
+
+        $input['is_done'] = $input['is_done'] == 'on' ? true : false;
+        $lelang = $this->lelangRepository->update($input , $id);
 
         Flash::success('Lelang updated successfully.');
-
         return redirect(route('lelangs.index'));
     }
 
@@ -172,6 +213,35 @@ class LelangController extends AppBaseController
         $this->lelangRepository->delete($id);
 
         Flash::success('Lelang deleted successfully.');
+
+        return redirect(route('lelangs.index'));
+    }
+    // Tambahkan method ini di LelangController
+    public function cancel($id)
+    {
+        $lelang = $this->lelangRepository->find($id);
+
+        if (empty($lelang)) {
+            Flash::error('Lelang not found');
+            return redirect(route('lelangs.index'));
+        }
+
+        // Jika lelang sudah selesai, kembalikan stok
+        if ($lelang->is_done) {
+            $barangLelangs = BarangLelang::where('lelang_id',$id)->get();
+
+            foreach ($barangLelangs as $barangLelang) {
+                $barangAset = Barang::where('id',$barangLelang->barangs_id)->first();
+                $barangAset->stok = $barangAset->stok + $barangLelang->jumlah; // Kembalikan stok
+                $barangAset->save();
+            }
+
+            // Reset status lelang
+            $lelang->is_done = false;
+            $lelang->save();
+
+            Flash::success('Lelang dibatalkan dan stok dikembalikan');
+        }
 
         return redirect(route('lelangs.index'));
     }

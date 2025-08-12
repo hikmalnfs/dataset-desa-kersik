@@ -3,8 +3,14 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-// use App\Models\pembelian;
-// use App\Models\Barang;
+use App\Models\pembelian;
+use App\Models\Barang;
+use App\Models\Suplier;
+use App\Models\BarangLelang;
+use App\Models\Lelang;
+use App\Models\Penawaran;
+use App\Models\User;
+use App\Models\Penghapusan;
 
 class HomeController extends Controller
 {
@@ -25,7 +31,16 @@ class HomeController extends Controller
      */
     public function index()
     {
-        return view('home');
+        $barang = Barang::all()->count();
+        $pembelian = Pembelian::all()->count();
+        $penawaran = Penawaran::all()->count();
+        $lelang = Lelang::all()->count();
+        $penghapusan = Penghapusan::all()->count();
+        $suplier = Suplier::all()->count();
+        $baranglelang = BarangLelang::all()->count();
+        $user = User::all()->count();
+        // dd($baranglelang);
+        return view('home', compact('barang', 'pembelian', 'penawaran', 'lelang', 'penghapusan', 'suplier', 'baranglelang', 'user'));
     }
 
     public function barangs()

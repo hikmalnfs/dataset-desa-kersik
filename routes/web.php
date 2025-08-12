@@ -1,5 +1,5 @@
 <?php
-
+use Illuminate\Support\Facades\Storage;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -17,12 +17,25 @@ Route::get('/', function () {
 
 Auth::routes();
 
-Route::get('home', 'HomeController@index');
+Route::get('home', 'HomeController@index')->name('home');
 
+Route::get('download-tutor', function(){
+
+    $filePath = 'semhas.pdf';
+
+    if (Storage::exists("public/{$filePath}")) {
+        return response()->download(storage_path("app/public/${filePath}"));
+    }else{
+        abort(404,'File Not Found');
+    }
+});
+
+Route::get('about',[App\Http\Controllers\AboutController::class,'index'])->name('about.index');
 Route::group(['middleware' => ['auth','ceklevel:admin']], function () {
 
     // Route::get('home', 'HomeController@index');
-    
+
+
     Route::resource('barangs', 'BarangController');
 
     Route::resource('pembelians', 'PembelianController');
@@ -56,9 +69,14 @@ Route::group(['middleware' => ['auth','ceklevel:admin']], function () {
     Route::get('/nota/{id}', 'PenghapusanController@pdf');
 
     Route::get('laporan_penyusutan',[App\Http\Controllers\Laporan_PenyusutanController::class,'index'])->name('laporan_penyusutan.index');
+    Route::get('laporan_pembelian',[App\Http\Controllers\Laporan_PembelianController::class,'index'])->name('laporanps.index');
     Route::post('laporan_penyusutan/penyusutan/cari',[App\Http\Controllers\Laporan_PenyusutanController::class,'penyusutan_cari'])->name('laporan_penyusutan.penyusutan_cari');
     Route::get('/cetak', [App\Http\Controllers\Laporan_PenyusutanController::class,'cetak'])->name('laporan_penyusutan.cetak');
+    Route::get('laporan_pembelian/cetak',[App\Http\Controllers\Laporan_PembelianController::class,'cetak'])->name('laporanps.cetak');
     });
+
+
+
 
     Route::group(['middleware' => ['auth','ceklevel:admin,user']], function () {
 
@@ -86,3 +104,8 @@ Route::group(['middleware' => ['auth','ceklevel:admin']], function () {
 Route::resource('lelangs', 'LelangController');
 
 Route::resource('barangLelangs', 'BarangLelangController');
+
+Route::get('/penawarandetail/{id}', 'PenawaranController@indexDetail')->name('penawaran.detail');
+Route::get('/penawarancreate/{id}', 'PenawaranController@create2')->name('penawarans.create2');
+// Route::get('penawarandetail/$id',[App\Http\Controllers\PenawaranController::class,'indexDetail']);
+Route::resource('penawarans', 'PenawaranController');

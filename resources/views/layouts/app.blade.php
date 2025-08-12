@@ -18,28 +18,30 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <link rel="apple-touch-icon" sizes="76x76" href="../assets/img/apple-icon.png">
-  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
-  <title>
-    Sistem Manajemen Aset
-  </title>
-  <!--     Fonts and icons     -->
+  <link rel="apple-touch-icon" sizes="76x76" href="{{ asset('assets/img/apple-icon.png') }}">
+  <link rel="icon" type="image/png" href="{{ asset('assets/img/R.jpg') }}">
+  <title>Sistem Manajemen Aset</title>
+ 
+  <!-- Fonts and icons -->
   <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet" />
+  
   <!-- Nucleo Icons -->
-  <link href="{{asset('../assets/css/nucleo-icons.css')}}" rel="stylesheet" />
-  <link href="{{asset('../assets/css/nucleo-svg.css')}}" rel="stylesheet" />
-  <!-- Font Awesome Icons -->
-  <script src="https://kit.fontawesome.com/42d5adcbca.js" crossorigin="anonymous"></script>
-  <link href="{{asset('../assets/css/nucleo-svg.css')}}" rel="stylesheet" />
+  <link href="{{ asset('assets/css/nucleo-icons.css') }}" rel="stylesheet" />
+  <link href="{{ asset('assets/css/nucleo-svg.css') }}" rel="stylesheet" />
+
+  <!-- Font Awesome (Free CDN version) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
   <!-- CSS Files -->
-  <link id="pagestyle" href="{{asset('../assets/css/soft-ui-dashboard.css?v=1.0.6')}}" rel="stylesheet" />
+  <link id="pagestyle" href="{{ asset('assets/css/soft-ui-dashboard.css?v=1.0.6') }}" rel="stylesheet" />
 </head>
+
 
 <body class="g-sidenav-show  bg-gray-100">
   <aside class="sidenav navbar navbar-vertical navbar-expand-xs border-0 border-radius-xl my-3 fixed-start ms-3 " id="sidenav-main">
     <div class="sidenav-header">
       <i class="fas fa-times p-3 cursor-pointer text-secondary opacity-5 position-absolute end-0 top-0 d-none d-xl-none" aria-hidden="true" id="iconSidenav"></i>
-      <a class="navbar-brand m-0" href="#">
+      <a class="navbar-brand m-0" href="{{url('/home')}}">
       <img src="{{asset('k.png')}}" class="navbar-brand-img h-1000" style="width:50px" alt="main_logo">
         <span class="ms-1 font-weight-bold">Sistem Manajemen Aset</span>
       </a>
@@ -74,7 +76,7 @@
         </li>
         <!-- tampilan level user -->
         @if (auth()->user()->level=="user")
-        <li class="nav-item">
+        {{-- <li class="nav-item">
           <a class="nav-link  " href="{{route('pembelians.index')}}">
             <div class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
               <svg width="12px" height="12px" viewBox="0 0 43 36" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -93,9 +95,9 @@
             </div>
             <span class="nav-link-text ms-1">Pembelians</span>
           </a>
-        </li>
+        </li> --}}
         
-        <li class="nav-item">
+        {{-- <li class="nav-item">
           <a class="nav-link  " href="{{ route('supliers.index') }}">
             <div class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
               <svg width="12px" height="12px" viewBox="0 0 43 36" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -114,7 +116,7 @@
             </div>
             <span class="nav-link-text ms-1">supliers</span>
           </a>
-        </li>
+        </li> --}}
 
       <h6 class="ps-4 ms-2 text-uppercase text-xs font-weight-bolder opacity-6">Pelelangan</h6>
       <li class="nav-item">
@@ -182,7 +184,7 @@
                 </g>
               </svg>
             </div>
-            <span class="nav-link-text ms-1">Pembelians</span>
+            <span class="nav-link-text ms-1">Pembelian</span>
           </a>
         </li>
         
@@ -203,7 +205,7 @@
                 </g>
               </svg>
             </div>
-            <span class="nav-link-text ms-1">supliers</span>
+            <span class="nav-link-text ms-1">Suplier</span>
           </a>
         </li>
 
@@ -279,7 +281,7 @@
           <a class="nav-link  " href="{{ url('/laporanp') }}">
             <div class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
               <svg width="12px" height="12px" viewBox="0 0 40 40" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                <title>Lapophran</title>
+                <title>Laporan</title>
                 <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
                   <g transform="translate(-2020.000000, -442.000000)" fill="#FFFFFF" fill-rule="nonzero">
                     <g transform="translate(1716.000000, 291.000000)">
@@ -369,6 +371,13 @@
                                             </form>
                                     </div>
                                 </li>
+                                {{-- <li class="user-footer">
+                                  <div class="pull-right">
+                                              <a href="{{ route('about.index')}}" class="btn btn-dark btn-sm">
+                                                  About <i class=""></i>
+                                              </a>
+                                      </div>
+                                  </li> --}}
             
               </ul>
             </li>

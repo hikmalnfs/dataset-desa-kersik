@@ -24,7 +24,7 @@ class Barang extends Model
     use SoftDeletes;
 
     public $table = 'barangs';
-    
+
     const CREATED_AT = 'created_at';
     const UPDATED_AT = 'updated_at';
 
@@ -61,7 +61,7 @@ class Barang extends Model
      * @var array
      */
     public static $rules = [
-        
+
     ];
 
     /**

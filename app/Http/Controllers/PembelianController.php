@@ -197,4 +197,10 @@ class PembelianController extends AppBaseController
 
         return redirect(route('pembelians.index'));
     }
+    public function cetak()
+    {
+        $barangs = Barang::all();
+        $detail_pembelian = Detail_Pembelian::all();
+        return view('laporan_pembelian.cetak', compact('barangs','detail_pembelian')); 
+    }
 }

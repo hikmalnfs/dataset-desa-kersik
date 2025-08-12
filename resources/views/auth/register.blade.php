@@ -6,7 +6,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link rel="apple-touch-icon" sizes="76x76" href="../assets/img/apple-icon.png">
-<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="icon" type="image/png" href="{{ asset('assets/img/R.jpg') }}">
 <title>
     Welcome Back To Sistem Manajemen Aset
   </title>
@@ -47,7 +47,7 @@
       opacity: 0 !important
     }
   </style>
-<script>
+{{-- <script>
     (function(a, s, y, n, c, h, i, d, e) {
       s.className += ' ' + y;
       h.start = 1 * new Date;
@@ -103,7 +103,7 @@
         'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
       f.parentNode.insertBefore(j, f);
     })(window, document, 'script', 'dataLayer', 'GTM-NKDMSK6');
-  </script>
+  </script> --}}
 
 </head>
 <body class="">
@@ -120,8 +120,8 @@
 <div class="col-xl-4 col-lg-5 col-md-6 d-flex flex-column mx-auto">
 <div class="card card-plain mt-8">
 <div class="card-header pb-0 text-left bg-transparent">
-<h3 class="font-weight-bolder text-info text-gradient">Register Now</h3>
-<p class="mb-0">Enter your email and password to sign Up</p>
+<h3 class="font-weight-bolder text-info text-gradient">Daftar Sekarang</h3>
+<p class="mb-0">Masukan Email dan Password Untuk Mendaftar</p>
 </div>
 <div class="card-body">
 <form method="post" action="{{ url('/register') }}">
@@ -172,9 +172,9 @@
             </div>
 
 <div class="text-center">
-<button type="submit" class="btn bg-gradient-info w-100 mt-4 mb-0">Sign up</button>
+<button type="submit" class="btn bg-gradient-info w-100 mt-4 mb-0">Daftar</button>
 </div>
-<p class="text-sm mt-3 mb-0">Already have an account? <a href="{{url('/login')}}" class="text-dark font-weight-bolder">Sign in</a></p>
+<p class="text-sm mt-3 mb-0">Sudah Memiliki Akun? <a href="{{url('/login')}}" class="text-dark font-weight-bolder">Masuk</a></p>
 </form>
 </div>
 
